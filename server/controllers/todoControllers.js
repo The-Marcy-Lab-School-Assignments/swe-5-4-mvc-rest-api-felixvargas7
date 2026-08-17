@@ -1,4 +1,4 @@
-const todoModel = require("../models/todomodel");
+const todoModel = require("../models/todoModel");
 
 const listTodos = (req, res) => {
   res.status(200).json(todoModel.list());
@@ -14,13 +14,14 @@ const findTodo = (req, res) => {
 const createTodo = (req, res) => {
   const { task } = req.body;
   if (!task) return res.status(400).json({ message: "Task is required" });
-  res.status(204).send();
+  const newTodo = todoModel.create(task);
+  res.status(201).json(newTodo);
 };
 
 const updateTodo = (req, res) => {
   const id = Number(req.params.id);
   const updated = todoModel.update(id, req.body);
-  if (!updated) return res.status(404).json({ messge: "Todo not found" });
+  if (!updated) return res.status(404).json({ message: "Todo not found" });
   res.status(200).json(updated);
 };
 

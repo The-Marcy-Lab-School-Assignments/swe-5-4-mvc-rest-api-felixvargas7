@@ -19,14 +19,17 @@ app.use(logRoutes);
 app.use(express.static(pathToFrontend));
 app.use(express.json());
 
+////////////////////////
+// Routes
+////////////////////////
+
 app.get("/api/todos", todoControllers.listTodos);
 app.get("/api/todos/:id", todoControllers.findTodo);
 app.post("/api/todos", todoControllers.createTodo);
 app.patch("/api/todos/:id", todoControllers.updateTodo);
 app.delete("/api/todos/:id", todoControllers.deleteTodo);
 
-// TODO: Catch-all handler — send a 404 JSON error for unmatched /api routes,
-// or serve index.html for all other routes (SPA fallback)
+// Catch-all handler — 404 for any unmatched route
 app.use((req, res) => {
   res.status(404).json({ message: `Error: Not found ${req.originalUrl}` });
 });

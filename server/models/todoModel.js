@@ -2,7 +2,7 @@ let id = 1;
 const getId = () => id++;
 
 const todos = [
-  { id: getId(), task: "Buy groceries", idDone: false },
+  { id: getId(), task: "Buy groceries", isDone: false },
   { id: getId(), task: "Walk the dog", isDone: true },
   { id: getId(), task: "Read a book", isDone: false },
 ];
